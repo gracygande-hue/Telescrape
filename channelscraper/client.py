@@ -1,4 +1,6 @@
+import os
 from telethon import TelegramClient, sync
+from telethon.errors import SessionPasswordNeededError
 from config import Config
 
 
@@ -29,4 +31,10 @@ class Client:
             # LOGIN
             if not Client.client.is_user_authorized():
                 Client.client.send_code_request(phone)
-                Client.client.sign_in(phone, input('Enter the code: '))
+                try:
+                    Client.client.sign_in(phone, input('Enter the code: '))
+                except SessionPasswordNeededError:
+                    password = os.environ.get('TG_2FA_PASSWORD')
+                    if not password:
+                        raise
+                    Client.client.sign_in(password=password)

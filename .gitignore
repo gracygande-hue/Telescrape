@@ -1,4 +1,7 @@
 /scripts/+4367763544147.session
+*.session
+*.session-journal
+channelscraper/config.yaml
 ./.idea
 venv
 __pycache__
